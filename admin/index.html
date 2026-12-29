@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src https://huyth96.github.io; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#102922">
+<link rel="icon" href="https://huyth96.github.io/hoi-uc-vo-lam-demo/nu-hiep.webp">
+<title>Hồi Ức Võ Lâm · Cổng H5</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;min-height:100svh;display:grid;place-items:center;text-align:center;background:linear-gradient(#10292045,#0b221dd6),#102922 url(https://huyth96.github.io/hoi-uc-vo-lam-demo/son-ha.webp) center/cover;color:#fff9e8;font:16px/1.5 system-ui,sans-serif}
+main{padding:22px}img{width:min(310px,75vw,55svh);filter:drop-shadow(0 5px 12px #0a1c17)}
+p{margin:14px 0;text-shadow:0 1px 4px #061c13}a{display:inline-block;padding:11px 28px;color:#39270f;border-radius:6px;font-weight:600;background:linear-gradient(#ffe5ae,#dba357);text-decoration:none}
+</style>
+</head>
+<body>
+<main>
+<img src="https://huyth96.github.io/hoi-uc-vo-lam-demo/logo-800.webp?v=c27e91439185" alt="Hồi Ức Võ Lâm">
+<p>Đang mở trang quản trị…</p>
+<a id="enter" href="https://huyth96.github.io/hoi-uc-vo-lam-demo/#quan-tri">Tiếp tục vào quản trị</a>
+</main>
+<script>
+'use strict';
+const link=document.getElementById('enter');
+const routes=new Map([['admin','quan-tri'],['quan-tri','quan-tri'],['dang-ky','dang-ky'],['doi-ma','doi-ma'],['su-kien','su-kien']]);
+const path=location.pathname.split('/').filter(Boolean).pop();
+const route=routes.get(path)||routes.get(location.hash.slice(1));
+if(route)link.hash=route;
+if(route==='quan-tri')link.textContent='Tiếp tục vào quản trị';
+location.replace(link.href);
+</script>
+</body>
+</html>
